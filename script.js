@@ -215,62 +215,141 @@ function initContactModal() {
     backdrop = document.createElement('div');
     backdrop.className = 'modal-contact-backdrop';
     const waUrl = "https://wa.me/917010254014?text=Hi%20Jegatheesh%2C%20I%20would%20like%20to%20discuss%20building%20a%20premium%20portfolio%20website%20for%20my%20photography%20business.";
+    const mailUrl = "mailto:founder@jegatheeshwebstudio.online?subject=Portfolio%20Website%20Inquiry%20-%20Jegatheesh%20Web%20Studio";
+    const arrowSvg = '<svg class="modal-contact-arrow" viewBox="0 0 11 11" aria-hidden="true"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>';
     backdrop.innerHTML = `
-      <div class="modal-contact-card">
-        <button class="modal-contact-close" aria-label="Close modal">&times;</button>
-        <h2 class="modal-contact-title">Let's connect.</h2>
-        <p class="modal-contact-desc">Ready to build a premium, visually stunning portfolio website for your photography business? Reach out directly via WhatsApp, email, or any social channel:</p>
-        <div class="modal-contact-options">
-          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--whatsapp">
-            <span>WhatsApp: +91 7010254014</span>
-            <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
-          </a>
-          <a href="mailto:founder@jegatheeshwebstudio.online?subject=Portfolio%20Website%20Inquiry%20-%20Jegatheesh%20Web%20Studio" class="modal-contact-btn modal-contact-btn--email">
-            <span>Email: founder@jegatheeshwebstudio.online</span>
-            <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
-          </a>
-          <a href="tel:+917010254014" class="modal-contact-btn modal-contact-btn--phone">
-            <span>Direct Call: +91 7010254014</span>
-            <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
-          </a>
-          <a href="https://jegatheeshwebstudio.online" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--website">
-            <span>Website: jegatheeshwebstudio.online</span>
-            <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/william-jegatheesh-s-b8b365329" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--linkedin">
-            <span>LinkedIn: William Jegatheesh</span>
-            <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/jegatheeshwebstudio.in" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--instagram">
-            <span>Instagram: @jegatheeshwebstudio.in</span>
-            <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=61575322053613" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--facebook">
-            <span>Facebook: Jegatheesh Web Studio</span>
-            <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
-          </a>
-          <a href="https://github.com/jegatheesh-che" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--github">
-            <span>GitHub: @jegatheesh-che</span>
-            <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
-          </a>
+      <div class="modal-contact-card" role="dialog" aria-modal="true" aria-labelledby="modal-contact-title">
+        <div class="modal-contact-top">
+          <div class="modal-contact-top-bar">
+            <div class="modal-contact-brand">
+              <img src="assets/images/studio-logo.webp" alt="Jegatheesh Web Studio" width="28" height="28" class="modal-contact-brand-img" />
+              <span>Jegatheesh Web Studio</span>
+            </div>
+            <button type="button" class="modal-contact-close" aria-label="Close modal">&times;</button>
+          </div>
+          <h2 id="modal-contact-title" class="modal-contact-title">Let's connect.</h2>
+          <p class="modal-contact-desc">Ready to build a bespoke portfolio website for your photography brand? Pick how you'd like to reach out:</p>
+          <div class="modal-contact-pills">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="modal-contact-pill modal-contact-pill--primary">
+              <span class="modal-contact-pill-badge">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 0 0-5.58 9.83L1.7 14.3l3.06-.7A6.5 6.5 0 1 0 8 1.5Zm3.38 9.12c-.15.42-.86.8-1.2.85-.31.04-.7.06-1.13-.07-.26-.08-.6-.2-1.03-.38-1.82-.79-3-2.64-3.09-2.76-.09-.12-.74-.98-.74-1.87s.47-1.33.63-1.51c.17-.18.37-.22.49-.22h.35c.11 0 .27-.04.42.32.16.38.54 1.32.59 1.41.05.1.08.21.01.34-.06.13-.09.2-.18.31-.1.1-.2.24-.28.32-.1.1-.2.2-.08.39.11.19.5.82 1.07 1.33.74.66 1.36.86 1.55.96.19.1.3.08.41-.05.11-.12.48-.56.61-.75.13-.2.26-.16.43-.1.17.07 1.12.53 1.31.63.2.1.33.14.38.22.05.08.05.47-.1.89Z"/></svg>
+              </span>
+              <span>WhatsApp</span>
+            </a>
+            <a href="${mailUrl}" class="modal-contact-pill modal-contact-pill--secondary">
+              <span>Email</span>
+            </a>
+            <a href="tel:+917010254014" class="modal-contact-pill modal-contact-pill--secondary">
+              <span>Call</span>
+            </a>
+          </div>
         </div>
-        <div class="modal-contact-personal">
-          <p class="modal-contact-personal-title">Want to know more about Jegatheesh? Feel free to visit my personal spaces:</p>
-          <div class="modal-contact-personal-grid">
-            <a href="https://jegatheesh.fun" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--portfolio">
-              <span class="modal-contact-port-text">
-                <strong>jegatheesh.fun</strong>
-                <small>Personal Space</small>
+        <div class="modal-contact-sheet" data-lenis-prevent="">
+          <div class="modal-contact-handle" aria-hidden="true"></div>
+          <div class="modal-contact-section-head">
+            <span class="modal-contact-section-label">Direct Channels</span>
+          </div>
+          <div class="modal-contact-list">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="modal-contact-row">
+              <span class="modal-contact-row-icon modal-contact-row-icon--whatsapp">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span class="modal-contact-dot modal-contact-dot--green"></span>
               </span>
-              <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
-            </a>
-            <a href="https://jegatheesh.online" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--portfolio">
-              <span class="modal-contact-port-text">
-                <strong>jegatheesh.online</strong>
-                <small>Personal Website</small>
+              <span class="modal-contact-row-text">
+                <strong>WhatsApp</strong>
+                <small>+91 7010254014</small>
               </span>
-              <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
+              ${arrowSvg}
             </a>
+            <a href="${mailUrl}" class="modal-contact-row">
+              <span class="modal-contact-row-icon modal-contact-row-icon--email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span class="modal-contact-dot modal-contact-dot--coral"></span>
+              </span>
+              <span class="modal-contact-row-text">
+                <strong>Email</strong>
+                <small>founder@jegatheeshwebstudio.online</small>
+              </span>
+              ${arrowSvg}
+            </a>
+            <a href="tel:+917010254014" class="modal-contact-row">
+              <span class="modal-contact-row-icon modal-contact-row-icon--phone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span class="modal-contact-dot modal-contact-dot--teal"></span>
+              </span>
+              <span class="modal-contact-row-text">
+                <strong>Direct Call</strong>
+                <small>+91 7010254014</small>
+              </span>
+              ${arrowSvg}
+            </a>
+            <a href="https://jegatheeshwebstudio.online" target="_blank" rel="noopener noreferrer" class="modal-contact-row">
+              <span class="modal-contact-row-icon modal-contact-row-icon--website">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <span class="modal-contact-dot modal-contact-dot--blue"></span>
+              </span>
+              <span class="modal-contact-row-text">
+                <strong>Studio Website</strong>
+                <small>jegatheeshwebstudio.online</small>
+              </span>
+              ${arrowSvg}
+            </a>
+          </div>
+          <div class="modal-contact-section-head modal-contact-section-head--spaced">
+            <span class="modal-contact-section-label">Social Profiles</span>
+          </div>
+          <div class="modal-contact-social-grid">
+            <a href="https://www.linkedin.com/in/william-jegatheesh-s-b8b365329" target="_blank" rel="noopener noreferrer" class="modal-contact-chip">
+              <span class="modal-contact-chip-dot modal-contact-dot--blue"></span>
+              <span class="modal-contact-chip-text">
+                <strong>LinkedIn</strong>
+                <small>William Jegatheesh</small>
+              </span>
+              ${arrowSvg}
+            </a>
+            <a href="https://www.instagram.com/jegatheeshwebstudio.in" target="_blank" rel="noopener noreferrer" class="modal-contact-chip">
+              <span class="modal-contact-chip-dot modal-contact-dot--pink"></span>
+              <span class="modal-contact-chip-text">
+                <strong>Instagram</strong>
+                <small>@jegatheeshwebstudio.in</small>
+              </span>
+              ${arrowSvg}
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61575322053613" target="_blank" rel="noopener noreferrer" class="modal-contact-chip">
+              <span class="modal-contact-chip-dot modal-contact-dot--indigo"></span>
+              <span class="modal-contact-chip-text">
+                <strong>Facebook</strong>
+                <small>Jegatheesh Web Studio</small>
+              </span>
+              ${arrowSvg}
+            </a>
+            <a href="https://github.com/jegatheesh-che" target="_blank" rel="noopener noreferrer" class="modal-contact-chip">
+              <span class="modal-contact-chip-dot modal-contact-dot--dark"></span>
+              <span class="modal-contact-chip-text">
+                <strong>GitHub</strong>
+                <small>@jegatheesh-che</small>
+              </span>
+              ${arrowSvg}
+            </a>
+          </div>
+          <div class="modal-contact-personal">
+            <p class="modal-contact-personal-title">Want to know more about Jegatheesh? Feel free to visit my personal spaces:</p>
+            <div class="modal-contact-personal-grid">
+              <a href="https://jegatheesh.fun" target="_blank" rel="noopener noreferrer" class="modal-contact-portfolio">
+                <span class="modal-contact-port-text">
+                  <strong>jegatheesh.fun</strong>
+                  <small>Personal Space</small>
+                </span>
+                ${arrowSvg}
+              </a>
+              <a href="https://jegatheesh.online" target="_blank" rel="noopener noreferrer" class="modal-contact-portfolio">
+                <span class="modal-contact-port-text">
+                  <strong>jegatheesh.online</strong>
+                  <small>Personal Website</small>
+                </span>
+                ${arrowSvg}
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -294,6 +373,8 @@ function initContactModal() {
 function openContactModal() {
   const backdrop = document.querySelector('.modal-contact-backdrop');
   if (backdrop) {
+    const sheet = backdrop.querySelector('.modal-contact-sheet');
+    if (sheet) sheet.scrollTop = 0;
     backdrop.classList.add('is-open');
     if (window.lenis) window.lenis.stop();
   }
