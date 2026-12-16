@@ -91,7 +91,7 @@
       "logo": "https://jegatheeshwebstudio.online/assets/images/studio-logo.webp",
       "image": "https://jegatheeshwebstudio.online/assets/images/og-image.webp",
       "description": "I create premium, visually stunning portfolio websites exclusively for photographers. I help photographers showcase their best work, build a strong online presence, attract their ideal clients, and turn website visitors into real business opportunities.",
-      "email": "jegatheeshwebstudio@gmail.com",
+      "email": "founder@jegatheeshwebstudio.online",
       "telephone": "+917010254014",
       "foundingDate": "2026",
       "founder": {
@@ -143,7 +143,7 @@
         "@id": "https://jegatheeshwebstudio.online/#organization"
       },
       "description": "Founder and lead developer of Jegatheesh Web Studio, building bespoke, visually stunning portfolio websites exclusively for photographers worldwide.",
-      "email": "jegatheeshwebstudio@gmail.com",
+      "email": "founder@jegatheeshwebstudio.online",
       "telephone": "+917010254014",
       "sameAs": [
         "https://www.linkedin.com/in/william-jegatheesh-s-b8b365329",
@@ -433,6 +433,22 @@ html.lenis body {
   [data-theme-nav='dark'] .underlay-nav__container {
     color: #ffffff;
   }
+  [data-theme-nav='light'] .underlay-nav__header.is-scrolled .underlay-nav__bar,
+  [data-theme-nav='light'] .underlay-nav__header.is-menu-open .underlay-nav__bar {
+    background: rgba(248, 251, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(7, 31, 80, 0.08);
+    box-shadow: 0 8px 24px rgba(7, 31, 80, 0.06);
+  }
+  [data-theme-nav='dark'] .underlay-nav__header.is-scrolled .underlay-nav__bar,
+  [data-theme-nav='dark'] .underlay-nav__header.is-menu-open .underlay-nav__bar {
+    background: rgba(7, 20, 52, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(2, 10, 28, 0.25);
+  }
   /* Pulsante background */
   [data-theme-nav='light'] .button-043__bg {
     background: linear-gradient(135deg, #0866ff 0%, #0052cc 100%);
@@ -462,8 +478,8 @@ html.lenis body {
   .button-043,
   .button-043__bg .button-043__text {
     transition:
-      color 0.4s ease,
-      background-color 0.4s ease;
+      color 0.18s ease,
+      background-color 0.18s ease;
   }
 .bottom_footer-a,
 .footer_divider {
@@ -745,7 +761,18 @@ html.lenis body {
 </style>
                 </div>
               </div>
+              <button type="button" class="underlay-nav__toggle mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+                <span class="mobile-nav-toggle__bar"></span>
+                <span class="mobile-nav-toggle__bar"></span>
+              </button>
             </div>
+          </div>
+        </div>
+        <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+          <div class="mobile-nav-drawer__inner">
+            <a href="#portfolio" class="mobile-nav-drawer__link">Portfolio</a>
+            <a href="#services" class="mobile-nav-drawer__link">Services</a>
+            <a href="#contact" class="mobile-nav-drawer__link">Contact</a>
           </div>
         </div>
       </nav>
@@ -759,7 +786,7 @@ html.lenis body {
             <h2 class="modal__h2">Privacy Policy</h2>
             <p class="modal__p">Last Updated: 24/09/2026</p>
             <h3 class="modal_h3">Data Controller</h3>
-            <p class="modal__p">Jegatheesh Web Studio, based in India.<br>Contact email: jegatheeshwebstudio@gmail.com | Phone: +91 7010254014</p>
+            <p class="modal__p">Jegatheesh Web Studio, based in India.<br>Contact email: founder@jegatheeshwebstudio.online | Phone: +91 7010254014</p>
             <h3 class="modal_h3">Data Collected</h3>
             <p class="modal__p">This website does not use contact forms, does not collect or store personal data through forms, and does not install tracking or profiling cookies.</p>
             <p class="modal__p">The site offers two ways to get in touch:</p>
@@ -776,7 +803,7 @@ html.lenis body {
             <h3 class="modal_h3"><strong>Data Retention</strong></h3>
             <p class="modal__p">Data processed through email or the booking service is kept for as long as needed to handle the request, and afterward according to applicable tax and contractual obligations.</p>
             <h3 class="modal_h3"><strong>Data Subject Rights</strong></h3>
-            <p class="modal__p">You can exercise your rights under Articles 15-22 of the GDPR (access, rectification, erasure, restriction, portability, objection) at any time by writing to jegatheeshwebstudio@gmail.com .</p>
+            <p class="modal__p">You can exercise your rights under Articles 15-22 of the GDPR (access, rectification, erasure, restriction, portability, objection) at any time by writing to founder@jegatheeshwebstudio.online.</p>
           </div>
         </div>
         <div data-hover="" data-modal-close="" class="modal__btn-close">
@@ -801,7 +828,6 @@ html.lenis body {
 }
 </style>
       </div>
-      <div data-modal-status="not-active" data-underline-link="" data-modal-target="modal-a" class="bottom_footer">Privacy</div>
     </div>
     <div data-main="" class="hero" role="main">
       <section data-theme-section="light" data-parallax-start="0" data-parallax-end="40" data-parallax-scroll-start="top top" data-parallax="trigger" class="hero_wrap">
@@ -1522,13 +1548,18 @@ html.lenis body {
                       <path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z" fill="currentColor" class="path-6"></path>
                     </svg>
                   </a>
-                  <a data-underline-link="" href="mailto:jegatheeshwebstudio@gmail.com?subject=Portfolio%20Website%20Inquiry%20-%20Jegatheesh%20Web%20Studio" class="footer_link-wrap w-inline-block">
-                    <div class="footer_a">Email me</div><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 11 11" fill="none" class="svg-7">
+                  <a data-underline-link="" href="mailto:founder@jegatheeshwebstudio.online?subject=Portfolio%20Website%20Inquiry%20-%20Jegatheesh%20Web%20Studio" class="footer_link-wrap footer_link-wrap--email w-inline-block">
+                    <div class="footer_a">founder@jegatheeshwebstudio.online</div><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 11 11" fill="none" class="svg-7">
                       <path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z" fill="currentColor" class="path-6"></path>
                     </svg>
                   </a>
                   <a data-underline-link="" href="tel:+917010254014" class="footer_link-wrap w-inline-block">
                     <div class="footer_a">+91 7010254014</div><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 11 11" fill="none" class="svg-7">
+                      <path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z" fill="currentColor" class="path-6"></path>
+                    </svg>
+                  </a>
+                  <a data-underline-link="" href="https://jegatheeshwebstudio.online" target="_blank" rel="noopener noreferrer" class="footer_link-wrap footer_link-wrap--website w-inline-block">
+                    <div class="footer_a">jegatheeshwebstudio.online</div><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 11 11" fill="none" class="svg-7">
                       <path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z" fill="currentColor" class="path-6"></path>
                     </svg>
                   </a>

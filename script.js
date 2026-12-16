@@ -225,12 +225,16 @@ function initContactModal() {
             <span>WhatsApp: +91 7010254014</span>
             <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
           </a>
-          <a href="mailto:jegatheeshwebstudio@gmail.com?subject=Portfolio%20Website%20Inquiry%20-%20Jegatheesh%20Web%20Studio" class="modal-contact-btn modal-contact-btn--email">
-            <span>Email: jegatheeshwebstudio@gmail.com</span>
+          <a href="mailto:founder@jegatheeshwebstudio.online?subject=Portfolio%20Website%20Inquiry%20-%20Jegatheesh%20Web%20Studio" class="modal-contact-btn modal-contact-btn--email">
+            <span>Email: founder@jegatheeshwebstudio.online</span>
             <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
           </a>
           <a href="tel:+917010254014" class="modal-contact-btn modal-contact-btn--phone">
             <span>Direct Call: +91 7010254014</span>
+            <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
+          </a>
+          <a href="https://jegatheeshwebstudio.online" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--website">
+            <span>Website: jegatheeshwebstudio.online</span>
             <svg viewBox="0 0 11 11"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>
           </a>
           <a href="https://www.linkedin.com/in/william-jegatheesh-s-b8b365329" target="_blank" rel="noopener noreferrer" class="modal-contact-btn modal-contact-btn--linkedin">
@@ -1035,30 +1039,59 @@ function initHighlightText() {
   });
 }
 
-// 12. Navbar Theme Switch on Scroll
+// 12. Navbar Theme Switch, Scrolled Frosted Backdrop & Mobile Menu
 function initCheckSectionThemeScroll() {
   let ticking = false;
   let currentTheme = null;
+  const navHeader = document.querySelector('.underlay-nav__header');
   const navBarHeight = document.querySelector('[data-nav-bar-height]');
-  const themeObserverOffset = navBarHeight ? navBarHeight.offsetHeight / 2 : 50;
   const themeSections = document.querySelectorAll('[data-theme-section]');
   const themeNavElements = document.querySelectorAll('[data-theme-nav]');
+  const shutterRows = Array.from(document.querySelectorAll('[data-shutter-scroll-row]'));
 
   function updateElements(elements, attribute, value) {
     elements.forEach((el) => el.setAttribute(attribute, value));
   }
 
+  function isShutterCoveringNav(probeY) {
+    return shutterRows.some((row) => {
+      const rect = row.getBoundingClientRect();
+      return rect.height >= 6 && rect.top <= probeY && rect.bottom >= probeY;
+    });
+  }
+
   function checkThemeSection() {
-    for (const themeSection of themeSections) {
-      const rect = themeSection.getBoundingClientRect();
-      if (rect.top <= themeObserverOffset && rect.bottom >= themeObserverOffset) {
-        const theme = themeSection.getAttribute('data-theme-section');
-        if (theme !== currentTheme) {
-          updateElements(themeNavElements, 'data-theme-nav', theme);
-          currentTheme = theme;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    if (navHeader) {
+      navHeader.classList.toggle('is-scrolled', scrollY > 24);
+    }
+
+    const probeY = navBarHeight ? Math.max(24, navBarHeight.offsetHeight * 0.5) : 40;
+    let resolvedTheme = null;
+
+    if (isShutterCoveringNav(probeY)) {
+      resolvedTheme = 'dark';
+    } else {
+      for (const themeSection of themeSections) {
+        const rect = themeSection.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          if (themeSection.classList.contains('sticky-title-wrapper')) {
+            const indicator = themeSection.querySelector('#sticky-scroll-indicator');
+            const isLightBg = indicator
+              ? indicator.classList.contains('is--dark')
+              : ((probeY - rect.top) / Math.max(rect.height, 1)) >= 0.42;
+            resolvedTheme = isLightBg ? 'light' : 'dark';
+          } else {
+            resolvedTheme = themeSection.getAttribute('data-theme-section');
+          }
+          break;
         }
-        break;
       }
+    }
+
+    if (resolvedTheme && resolvedTheme !== currentTheme) {
+      updateElements(themeNavElements, 'data-theme-nav', resolvedTheme);
+      currentTheme = resolvedTheme;
     }
     ticking = false;
   }
@@ -1069,7 +1102,52 @@ function initCheckSectionThemeScroll() {
       requestAnimationFrame(checkThemeSection);
     }
   }, { passive: true });
+  window.addEventListener('resize', checkThemeSection, { passive: true });
   checkThemeSection();
+}
+
+function initMobileNavMenu() {
+  const navHeader = document.querySelector('.underlay-nav__header');
+  const toggleBtn = document.querySelector('.mobile-nav-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  if (!navHeader || !toggleBtn || !drawer) return;
+
+  function setMenuOpen(open) {
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    drawer.classList.toggle('is-open', open);
+    drawer.hidden = !open;
+    navHeader.classList.toggle('is-menu-open', open);
+  }
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      setMenuOpen(false);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (toggleBtn.getAttribute('aria-expanded') === 'true' && !navHeader.contains(e.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 639 && toggleBtn.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+    }
+  }, { passive: true });
 }
 
 // 13. FAQ Accordion Toggle
@@ -1300,8 +1378,12 @@ function initLogoRevealLoader() {
         gsap.from(worldIcon, { opacity: 0, scale: 0.6, duration: 0.55, ease: 'back.out(1.8)' });
       }
     }
-    gsap.set('.footer_divider', { autoAlpha: 1 });
-    gsap.from('.footer_divider', { width: '0%', duration: 1, ease: 'power2.inOut' });
+    gsap.set('.footer_divider', { autoAlpha: 1, width: '100%' });
+    gsap.fromTo(
+      '.footer_divider',
+      { scaleX: 0, transformOrigin: 'left center' },
+      { scaleX: 1, duration: 0.85, ease: 'power2.inOut', clearProps: 'transform' }
+    );
     gsap.set('.logo_hero-wrapper', { autoAlpha: 1 });
     gsap.from('.logo_hero-wrapper', { opacity: 0, y: '4em', duration: 0.5, ease: 'power2.inOut' });
   });
@@ -1803,6 +1885,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initShutterScrollTransition();
   initHighlightText();
   initCheckSectionThemeScroll();
+  initMobileNavMenu();
   initFaqAccordion();
   initFooterParallax();
   initBackToTop();
