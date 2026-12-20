@@ -214,141 +214,78 @@ function initContactModal() {
   if (!backdrop) {
     backdrop = document.createElement('div');
     backdrop.className = 'modal-contact-backdrop';
-    const waUrl = "https://wa.me/917010254014?text=Hi%20Jegatheesh%2C%20I%20would%20like%20to%20discuss%20building%20a%20premium%20portfolio%20website%20for%20my%20photography%20business.";
-    const mailUrl = "mailto:founder@jegatheeshwebstudio.online?subject=Portfolio%20Website%20Inquiry%20-%20Jegatheesh%20Web%20Studio";
+    const waUrl = "https://wa.me/917010254014?text=Hi%20Jegatheesh%2C%20I%20would%20like%20to%20discuss%20building%20a%20bespoke%20website%20for%20my%20brand.";
+    const mailUrl = "mailto:founder@jegatheeshwebstudio.online?subject=Brand%20Website%20Inquiry%20-%20Jegatheesh%20Web%20Studio";
     const arrowSvg = '<svg class="modal-contact-arrow" viewBox="0 0 11 11" aria-hidden="true"><path d="M1.24993 10.5245L-9.14435e-06 9.27457L7.49961 1.77495L0.624959 1.77495L0.624959 3.99351e-05L10.5245 4.06895e-05L10.5245 9.89954L8.74954 9.89954L8.74954 3.02489L1.24993 10.5245Z"/></svg>';
+
+    const directChannels = [
+      { label: 'WhatsApp', value: '+91 7010254014', href: waUrl, external: true },
+      { label: 'Email', value: 'founder@jegatheeshwebstudio.online', href: mailUrl, external: false },
+      { label: 'Phone', value: '+91 7010254014', href: 'tel:+917010254014', external: false },
+      { label: 'Website', value: 'jegatheeshwebstudio.online', href: 'https://jegatheeshwebstudio.online', external: true },
+    ];
+
+    const socialLinks = [
+      { name: 'LinkedIn', href: 'https://www.linkedin.com/in/william-jegatheesh-s-b8b365329' },
+      { name: 'Instagram', href: 'https://www.instagram.com/jegatheeshwebstudio.in' },
+      { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61575322053613' },
+      { name: 'GitHub', href: 'https://github.com/jegatheesh-che' },
+    ];
+
+    const personalLinks = [
+      { name: 'jegatheesh.fun', href: 'https://jegatheesh.fun' },
+      { name: 'jegatheesh.online', href: 'https://jegatheesh.online' },
+    ];
+
+    const renderExternalAttrs = (isExternal) => (isExternal ? 'target="_blank" rel="noopener noreferrer"' : '');
+
     backdrop.innerHTML = `
       <div class="modal-contact-card" role="dialog" aria-modal="true" aria-labelledby="modal-contact-title">
         <div class="modal-contact-top">
           <div class="modal-contact-top-bar">
             <div class="modal-contact-brand">
-              <img src="assets/images/studio-logo.webp" alt="Jegatheesh Web Studio" width="28" height="28" class="modal-contact-brand-img" />
+              <img src="assets/images/studio-logo.webp" alt="Jegatheesh Web Studio" width="24" height="24" class="modal-contact-brand-img" />
               <span>Jegatheesh Web Studio</span>
             </div>
             <button type="button" class="modal-contact-close" aria-label="Close modal">&times;</button>
           </div>
           <h2 id="modal-contact-title" class="modal-contact-title">Let's connect.</h2>
-          <p class="modal-contact-desc">Ready to build a bespoke portfolio website for your photography brand? Pick how you'd like to reach out:</p>
-          <div class="modal-contact-pills">
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="modal-contact-pill modal-contact-pill--primary">
-              <span class="modal-contact-pill-badge">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 0 0-5.58 9.83L1.7 14.3l3.06-.7A6.5 6.5 0 1 0 8 1.5Zm3.38 9.12c-.15.42-.86.8-1.2.85-.31.04-.7.06-1.13-.07-.26-.08-.6-.2-1.03-.38-1.82-.79-3-2.64-3.09-2.76-.09-.12-.74-.98-.74-1.87s.47-1.33.63-1.51c.17-.18.37-.22.49-.22h.35c.11 0 .27-.04.42.32.16.38.54 1.32.59 1.41.05.1.08.21.01.34-.06.13-.09.2-.18.31-.1.1-.2.24-.28.32-.1.1-.2.2-.08.39.11.19.5.82 1.07 1.33.74.66 1.36.86 1.55.96.19.1.3.08.41-.05.11-.12.48-.56.61-.75.13-.2.26-.16.43-.1.17.07 1.12.53 1.31.63.2.1.33.14.38.22.05.08.05.47-.1.89Z"/></svg>
-              </span>
-              <span>WhatsApp</span>
-            </a>
-            <a href="${mailUrl}" class="modal-contact-pill modal-contact-pill--secondary">
-              <span>Email</span>
-            </a>
-            <a href="tel:+917010254014" class="modal-contact-pill modal-contact-pill--secondary">
-              <span>Call</span>
-            </a>
-          </div>
+          <p class="modal-contact-desc">Bespoke websites for discerning brands &amp; photographers.</p>
         </div>
         <div class="modal-contact-sheet" data-lenis-prevent="">
-          <div class="modal-contact-handle" aria-hidden="true"></div>
-          <div class="modal-contact-section-head">
-            <span class="modal-contact-section-label">Direct Channels</span>
-          </div>
           <div class="modal-contact-list">
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="modal-contact-row">
-              <span class="modal-contact-row-icon modal-contact-row-icon--whatsapp">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                <span class="modal-contact-dot modal-contact-dot--green"></span>
-              </span>
-              <span class="modal-contact-row-text">
-                <strong>WhatsApp</strong>
-                <small>+91 7010254014</small>
-              </span>
-              ${arrowSvg}
-            </a>
-            <a href="${mailUrl}" class="modal-contact-row">
-              <span class="modal-contact-row-icon modal-contact-row-icon--email">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <span class="modal-contact-dot modal-contact-dot--coral"></span>
-              </span>
-              <span class="modal-contact-row-text">
-                <strong>Email</strong>
-                <small>founder@jegatheeshwebstudio.online</small>
-              </span>
-              ${arrowSvg}
-            </a>
-            <a href="tel:+917010254014" class="modal-contact-row">
-              <span class="modal-contact-row-icon modal-contact-row-icon--phone">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span class="modal-contact-dot modal-contact-dot--teal"></span>
-              </span>
-              <span class="modal-contact-row-text">
-                <strong>Direct Call</strong>
-                <small>+91 7010254014</small>
-              </span>
-              ${arrowSvg}
-            </a>
-            <a href="https://jegatheeshwebstudio.online" target="_blank" rel="noopener noreferrer" class="modal-contact-row">
-              <span class="modal-contact-row-icon modal-contact-row-icon--website">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-                <span class="modal-contact-dot modal-contact-dot--blue"></span>
-              </span>
-              <span class="modal-contact-row-text">
-                <strong>Studio Website</strong>
-                <small>jegatheeshwebstudio.online</small>
-              </span>
-              ${arrowSvg}
-            </a>
-          </div>
-          <div class="modal-contact-section-head modal-contact-section-head--spaced">
-            <span class="modal-contact-section-label">Social Profiles</span>
-          </div>
-          <div class="modal-contact-social-grid">
-            <a href="https://www.linkedin.com/in/william-jegatheesh-s-b8b365329" target="_blank" rel="noopener noreferrer" class="modal-contact-chip">
-              <span class="modal-contact-chip-dot modal-contact-dot--blue"></span>
-              <span class="modal-contact-chip-text">
-                <strong>LinkedIn</strong>
-                <small>William Jegatheesh</small>
-              </span>
-              ${arrowSvg}
-            </a>
-            <a href="https://www.instagram.com/jegatheeshwebstudio.in" target="_blank" rel="noopener noreferrer" class="modal-contact-chip">
-              <span class="modal-contact-chip-dot modal-contact-dot--pink"></span>
-              <span class="modal-contact-chip-text">
-                <strong>Instagram</strong>
-                <small>@jegatheeshwebstudio.in</small>
-              </span>
-              ${arrowSvg}
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61575322053613" target="_blank" rel="noopener noreferrer" class="modal-contact-chip">
-              <span class="modal-contact-chip-dot modal-contact-dot--indigo"></span>
-              <span class="modal-contact-chip-text">
-                <strong>Facebook</strong>
-                <small>Jegatheesh Web Studio</small>
-              </span>
-              ${arrowSvg}
-            </a>
-            <a href="https://github.com/jegatheesh-che" target="_blank" rel="noopener noreferrer" class="modal-contact-chip">
-              <span class="modal-contact-chip-dot modal-contact-dot--dark"></span>
-              <span class="modal-contact-chip-text">
-                <strong>GitHub</strong>
-                <small>@jegatheesh-che</small>
-              </span>
-              ${arrowSvg}
-            </a>
-          </div>
-          <div class="modal-contact-personal">
-            <p class="modal-contact-personal-title">Want to know more about Jegatheesh? Feel free to visit my personal spaces:</p>
-            <div class="modal-contact-personal-grid">
-              <a href="https://jegatheesh.fun" target="_blank" rel="noopener noreferrer" class="modal-contact-portfolio">
-                <span class="modal-contact-port-text">
-                  <strong>jegatheesh.fun</strong>
-                  <small>Personal Space</small>
+            ${directChannels.map((item) => `
+              <a href="${item.href}" ${renderExternalAttrs(item.external)} class="modal-contact-row">
+                <span class="modal-contact-row-text">
+                  <span class="modal-contact-row-label">${item.label}</span>
+                  <span class="modal-contact-row-val">${item.value}</span>
                 </span>
                 ${arrowSvg}
               </a>
-              <a href="https://jegatheesh.online" target="_blank" rel="noopener noreferrer" class="modal-contact-portfolio">
-                <span class="modal-contact-port-text">
-                  <strong>jegatheesh.online</strong>
-                  <small>Personal Website</small>
-                </span>
-                ${arrowSvg}
-              </a>
+            `).join('')}
+          </div>
+          <div class="modal-contact-meta">
+            <div class="modal-contact-meta-group">
+              <span class="modal-contact-section-label">Social</span>
+              <div class="modal-contact-inline-links">
+                ${socialLinks.map((item) => `
+                  <a href="${item.href}" target="_blank" rel="noopener noreferrer" class="modal-contact-link">
+                    <span>${item.name}</span>
+                    ${arrowSvg}
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+            <div class="modal-contact-meta-group">
+              <span class="modal-contact-section-label">Personal</span>
+              <div class="modal-contact-inline-links">
+                ${personalLinks.map((item) => `
+                  <a href="${item.href}" target="_blank" rel="noopener noreferrer" class="modal-contact-link">
+                    <span>${item.name}</span>
+                    ${arrowSvg}
+                  </a>
+                `).join('')}
+              </div>
             </div>
           </div>
         </div>
@@ -1165,7 +1102,6 @@ function initCheckSectionThemeScroll() {
           } else {
             resolvedTheme = themeSection.getAttribute('data-theme-section');
           }
-          break;
         }
       }
     }
@@ -1952,7 +1888,389 @@ function initSloganShowcaseAnimation() {
   });
 }
 
-// 20. Main Initialization
+// 20. Last Works 3D Curved Project Scroll Reel
+function initProjectScrollReel() {
+  const cards = Array.from(document.querySelectorAll('#portfolio .work_grid-wrap'));
+  if (!cards.length) return;
+
+  const markAllActive = () => {
+    cards.forEach((card) => card.classList.add('is-reel-active'));
+  };
+
+  if (
+    typeof gsap === 'undefined' ||
+    typeof ScrollTrigger === 'undefined' ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    markAllActive();
+    return;
+  }
+
+  /** Maps normalized card progress [0..1] around viewport center (0.5) to a flat center plateau and curved edges. */
+  const mapBarrelCurve = (progress, flatZone) => {
+    const signedOffset = (progress - 0.5) * 2;
+    const absOffset = Math.abs(signedOffset);
+    if (absOffset <= flatZone) return 0;
+
+    const edgeRatio = Math.min(1, (absOffset - flatZone) / (1 - flatZone));
+    return Math.pow(edgeRatio, 1.32) * Math.sign(signedOffset);
+  };
+
+  const mm = gsap.matchMedia();
+  const reelConfigs = [
+    { query: '(min-width: 992px)', maxRotateX: 18, minScale: 0.87, maxShiftY: 32, minOpacity: 0.58, perspective: 880, flatZone: 0.18 },
+    { query: '(min-width: 768px) and (max-width: 991px)', maxRotateX: 13, minScale: 0.90, maxShiftY: 22, minOpacity: 0.68, perspective: 860, flatZone: 0.16 },
+    { query: '(max-width: 767px)', maxRotateX: 15, minScale: 0.89, maxShiftY: 22, minOpacity: 0.66, perspective: 760, flatZone: 0.13 },
+  ];
+
+  reelConfigs.forEach(({ query, maxRotateX, minScale, maxShiftY, minOpacity, perspective, flatZone }) => {
+    mm.add(query, () => {
+      const renderCard = (card, state) => {
+        card.style.transform =
+          `perspective(${perspective}px) translate3d(0px, ${state.y.toFixed(2)}px, 0px) rotateX(${state.rotateX.toFixed(2)}deg) scale(${state.scale.toFixed(4)})`;
+        card.style.opacity = state.opacity.toFixed(3);
+      };
+
+      const computeTarget = (progress) => {
+        const curved = mapBarrelCurve(progress, flatZone);
+        const intensity = Math.abs(curved);
+        return {
+          rotateX: curved * maxRotateX,
+          scale: 1 - (1 - minScale) * Math.pow(intensity, 1.15),
+          y: curved * maxShiftY,
+          opacity: 1 - (1 - minOpacity) * Math.pow(intensity, 1.25),
+        };
+      };
+
+      let entries = [];
+      const ctx = gsap.context(() => {
+        entries = cards.map((card) => {
+          const initial = computeTarget(0);
+          const entry = {
+            card,
+            current: { ...initial },
+            target: { ...initial },
+            dirty: false,
+          };
+
+          const syncTarget = (progress, immediate) => {
+            const next = computeTarget(progress);
+            entry.target = next;
+            card.classList.toggle('is-reel-active', Math.abs(progress - 0.5) < (flatZone + 0.04));
+
+            if (immediate) {
+              entry.current = { ...next };
+              entry.dirty = false;
+              renderCard(card, entry.current);
+            } else {
+              entry.dirty = true;
+            }
+          };
+
+          const st = ScrollTrigger.create({
+            trigger: card,
+            start: 'top bottom',
+            end: 'bottom top',
+            invalidateOnRefresh: true,
+            onUpdate: (self) => syncTarget(self.progress, false),
+            onRefresh: (self) => syncTarget(self.progress, true),
+          });
+
+          syncTarget(st.progress, true);
+          return entry;
+        });
+      });
+
+      // Single atomic ticker writes rotateX/scale/y/opacity together to avoid competing quickTo transform caches
+      const tickReel = () => {
+        const dt = Math.min(0.05, gsap.ticker.deltaRatio(60) / 60);
+        const alpha = 1 - Math.exp(-dt * 12);
+
+        entries.forEach((entry) => {
+          if (!entry.dirty) return;
+          const { current, target, card } = entry;
+          current.rotateX += (target.rotateX - current.rotateX) * alpha;
+          current.scale += (target.scale - current.scale) * alpha;
+          current.y += (target.y - current.y) * alpha;
+          current.opacity += (target.opacity - current.opacity) * alpha;
+
+          const settled =
+            Math.abs(target.rotateX - current.rotateX) < 0.02 &&
+            Math.abs(target.scale - current.scale) < 0.0005 &&
+            Math.abs(target.y - current.y) < 0.05 &&
+            Math.abs(target.opacity - current.opacity) < 0.002;
+
+          if (settled) {
+            entry.current = { ...target };
+            entry.dirty = false;
+          }
+
+          renderCard(card, entry.current);
+        });
+      };
+
+      gsap.ticker.add(tickReel);
+
+      return () => {
+        gsap.ticker.remove(tickReel);
+        ctx.revert();
+        cards.forEach((card) => {
+          card.classList.remove('is-reel-active');
+          card.style.transform = '';
+          card.style.opacity = '';
+        });
+      };
+    });
+  });
+}
+
+// 21. Photography Specialist Storytelling Section (NYPhil Building Bridges Inspired)
+function initPhotographySpecialistSection() {
+  const section = document.querySelector('#photography-specialist');
+  if (!section) return;
+
+  const items = Array.from(section.querySelectorAll('[data-pillar-item]'));
+  const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const togglePillar = (targetItem) => {
+    const trigger = targetItem.querySelector('.specialist-pillar-trigger');
+    const panel = targetItem.querySelector('.specialist-pillar-panel');
+    const stateLabel = targetItem.querySelector('.specialist-pillar-state');
+    if (!trigger || !panel) return;
+
+    const willOpen = !targetItem.classList.contains('is-expanded');
+
+    items.forEach((other) => {
+      if (other !== targetItem && other.classList.contains('is-expanded')) {
+        other.classList.remove('is-expanded');
+        const otherTrigger = other.querySelector('.specialist-pillar-trigger');
+        const otherPanel = other.querySelector('.specialist-pillar-panel');
+        const otherState = other.querySelector('.specialist-pillar-state');
+        if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+        if (otherState) otherState.textContent = 'Read story +';
+        if (otherPanel) {
+          if (hasGsap && !reducedMotion) {
+            gsap.to(otherPanel, { height: 0, duration: 0.35, ease: 'power3.inOut' });
+          } else {
+            otherPanel.style.height = '0px';
+          }
+        }
+      }
+    });
+
+    targetItem.classList.toggle('is-expanded', willOpen);
+    trigger.setAttribute('aria-expanded', String(willOpen));
+    if (stateLabel) stateLabel.textContent = willOpen ? 'Close −' : 'Read story +';
+
+    if (hasGsap && !reducedMotion) {
+      if (willOpen) {
+        gsap.set(panel, { height: 'auto' });
+        const targetHeight = panel.offsetHeight;
+        gsap.fromTo(panel, { height: 0 }, {
+          height: targetHeight,
+          duration: 0.45,
+          ease: 'power3.out',
+          onComplete: () => {
+            panel.style.height = 'auto';
+            ScrollTrigger.refresh();
+          },
+        });
+      } else {
+        gsap.to(panel, {
+          height: 0,
+          duration: 0.35,
+          ease: 'power3.inOut',
+          onComplete: () => ScrollTrigger.refresh(),
+        });
+      }
+    } else {
+      panel.style.height = willOpen ? 'auto' : '0px';
+    }
+  };
+
+  items.forEach((item) => {
+    const trigger = item.querySelector('.specialist-pillar-trigger');
+    const panelCta = item.querySelector('.specialist-pillar-cta');
+    if (panelCta) {
+      panelCta.addEventListener('click', (e) => e.stopPropagation());
+    }
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => togglePillar(item));
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        togglePillar(item);
+      }
+    });
+  });
+
+  if (!hasGsap || reducedMotion) return;
+
+  const mm = gsap.matchMedia();
+
+  // Desktop & Tablet (>= 768px): Opposing condensed lockup + asymmetric wipe + quote cutout + split reveal
+  mm.add('(min-width: 768px)', () => {
+    const ctx = gsap.context(() => {
+      const stage = section.querySelector('.specialist-stage');
+      const wordTop = section.querySelector('.specialist-display-word--top');
+      const wordBottom = section.querySelector('.specialist-display-word--bottom');
+      const mediaTop = section.querySelector('.specialist-inset-media--top');
+      const mediaBottom = section.querySelector('.specialist-inset-media--bottom');
+      const stageCap = section.querySelector('.specialist-stage-caption');
+
+      if (stage && wordTop && wordBottom && mediaTop && mediaBottom) {
+        const stageTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: stage,
+            start: 'top 65%',
+            end: '72% bottom',
+            scrub: 0.9,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        stageTl
+          .fromTo(wordTop, { x: '8vw', opacity: 0.25 }, { x: '0vw', opacity: 1, ease: 'power2.out', duration: 1 }, 0)
+          .fromTo(wordBottom, { x: '-8vw', opacity: 0.25 }, { x: '0vw', opacity: 1, ease: 'power2.out', duration: 1 }, 0)
+          .fromTo(
+            mediaTop,
+            { x: '-3vw', clipPath: 'inset(0% 0% 0% 100%)' },
+            { x: '0vw', clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', duration: 1 },
+            0.05
+          )
+          .fromTo(
+            mediaBottom,
+            { x: '3vw', clipPath: 'inset(0% 100% 0% 0%)' },
+            { x: '0vw', clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', duration: 1 },
+            0.05
+          );
+
+        if (stageCap) {
+          stageTl.fromTo(stageCap, { y: 14, opacity: 0 }, { y: 0, opacity: 1, ease: 'power2.out', duration: 0.55 }, 0.35);
+        }
+      }
+
+      const quoteWrap = section.querySelector('.specialist-quote');
+      const openMark = section.querySelector('.specialist-quote__mark--open');
+      const closeMark = section.querySelector('.specialist-quote__mark--close');
+      const portraitBox = section.querySelector('.specialist-quote__portrait-box');
+      const quoteCopy = section.querySelector('.specialist-quote__copy');
+
+      if (quoteWrap) {
+        const quoteTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: quoteWrap,
+            start: 'top 82%',
+            end: 'top 30%',
+            scrub: 0.85,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        if (portraitBox) quoteTl.fromTo(portraitBox, { scale: 0.94, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.8 }, 0);
+        if (openMark) quoteTl.fromTo(openMark, { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7 }, 0.08);
+        if (closeMark) quoteTl.fromTo(closeMark, { x: -56, opacity: 0 }, { x: 0, opacity: 1, duration: 0.85 }, 0.14);
+        if (quoteCopy) quoteTl.fromTo(quoteCopy, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, 0.18);
+      }
+
+      const splitWrap = section.querySelector('.specialist-split');
+      const splitTop = section.querySelector('.specialist-split__line--top');
+      const splitBottom = section.querySelector('.specialist-split__line--bottom');
+      const splitCenter = section.querySelector('.specialist-split__center');
+
+      if (splitWrap && splitTop && splitBottom && splitCenter) {
+        gsap.timeline({
+          scrollTrigger: {
+            trigger: splitWrap,
+            start: 'top 82%',
+            end: 'bottom 52%',
+            scrub: 0.85,
+            invalidateOnRefresh: true,
+          },
+        })
+          .fromTo(splitTop, { y: 16, scale: 1.03 }, { y: -10, scale: 0.96, ease: 'power2.out' }, 0)
+          .fromTo(splitBottom, { y: -16, scale: 1.03 }, { y: 10, scale: 0.96, ease: 'power2.out' }, 0)
+          .fromTo(splitCenter, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, ease: 'power2.out' }, 0.1);
+      }
+
+      items.forEach((item, idx) => {
+        gsap.fromTo(
+          item,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            delay: idx * 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 90%',
+              once: true,
+            },
+          }
+        );
+      });
+    }, section);
+
+    return () => ctx.revert();
+  });
+
+  // Mobile (<= 767px): Lightweight directional slide + wipe reveal with zero horizontal overflow
+  mm.add('(max-width: 767px)', () => {
+    const ctx = gsap.context(() => {
+      const mobileWords = section.querySelectorAll('.specialist-display-word');
+      mobileWords.forEach((word, i) => {
+        gsap.fromTo(
+          word,
+          { x: i % 2 === 0 ? 28 : -28, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: word, start: 'top 92%', once: true },
+          }
+        );
+      });
+
+      const mobileMedia = section.querySelectorAll('.specialist-inset-media');
+      mobileMedia.forEach((box, i) => {
+        gsap.fromTo(
+          box,
+          { clipPath: i % 2 === 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: box, start: 'top 90%', once: true },
+          }
+        );
+      });
+
+      const revealBlocks = section.querySelectorAll('.specialist-quote__portrait-box, .specialist-quote__copy, .specialist-split__inner, [data-pillar-item]');
+      revealBlocks.forEach((block) => {
+        gsap.fromTo(
+          block,
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: block, start: 'top 90%', once: true },
+          }
+        );
+      });
+    }, section);
+
+    return () => ctx.revert();
+  });
+}
+
+// 22. Main Initialization
 document.addEventListener('DOMContentLoaded', () => {
   initLogoRevealLoader();
   initGlobalParallax();
@@ -1962,6 +2280,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initInteractiveDotsGridBackground();
   initStickyTitleScroll();
   initHoverVideo();
+  initProjectScrollReel();
+  initPhotographySpecialistSection();
   initRoadmapSection();
   initShutterScrollTransition();
   initHighlightText();
@@ -1974,4 +2294,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroCanvas();
   initHeroIdCardAnimation();
   initSloganShowcaseAnimation();
+});
+
+window.addEventListener('load', () => {
+  if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
 });
